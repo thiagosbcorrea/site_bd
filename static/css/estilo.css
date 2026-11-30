@@ -1,0 +1,4 @@
+.barra-laranja { background: #f56f12; }
+.guia { color: #fff; padding: .8rem 1.2rem; text-decoration: none; }
+.guia:hover { background: rgba(255,255,255,.15); color: #fff; }
+.guia.ativa { background: #fbe9dc; color: #333; border-radius: .4rem; }
