@@ -51,7 +51,36 @@ def conservacao():
     return render_template("conservacao.html")
 @app.route("/maiores")
 def maiores():
-    return render_template("maiores.html")
+    sql = """
+        SELECT
+            c.id_coleta,
+            c.data_coleta,
+            COUNT(f.n_tombamento) AS total_fosseis,
+            COUNT(*) OVER() AS total_coletas_acima_media
+        FROM coleta AS c
+        INNER JOIN fossil AS f
+            ON f.fk_Coleta_id_coleta = c.id_coleta
+        GROUP BY c.id_coleta, c.data_coleta
+        HAVING COUNT(f.n_tombamento) > (
+            SELECT AVG(resumo.qtd_fosseis)
+            FROM (
+                SELECT COUNT(*) AS qtd_fosseis
+                FROM fossil
+                GROUP BY fk_Coleta_id_coleta
+            ) AS resumo
+        )
+        ORDER BY total_fosseis DESC, c.id_coleta
+    """   
+
+    conn = get_connection()
+    with conn.cursor() as cursor:
+        cursor.execute(sql)
+        coletas = cursor.fetchall()
+    conn.close()
+    
+    return render_template("maiores.html", coletas=coletas)
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
