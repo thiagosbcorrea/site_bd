@@ -21,9 +21,80 @@ def inicio():
 @app.route("/mapa")
 def mapa():
     return render_template("mapa.html")
+    
 @app.route("/taxonomia")
 def taxonomia():
+	sql = """
+		SELECT
+	    	i.id_identificacao,
+	    	i.determinador,
+	    	i.ano_determinacao,
+	    	i.situacao_identificacao,
+	    	COUNT(DISTINCT f.n_tombamento) AS total_fosseis,
+	    	t.nome_taxon,
+	    	t.categoria,
+	    	COUNT(*) OVER() AS total_resultados
+		FROM identificacao_taxonomica AS i
+		LEFT JOIN fossil AS f
+    		ON f.fk_Identificacao_Taxonomica_id_identificacao = i.id_identificacao
+		LEFT JOIN ecomposta AS ec
+    		ON ec.fk_Identificacao_Taxonomica_id_identificacao = i.id_identificacao
+		LEFT JOIN taxon AS t
+    		ON t.id_taxon = ec.fk_Taxon_id_taxon
+		GROUP BY
+    		i.id_identificacao,
+		    i.determinador,
+		    i.ano_determinacao,
+		    i.situacao_identificacao,
+		    t.id_taxon,
+		    t.nome_taxon,
+		    t.categoria
+		ORDER BY
+		    (t.id_taxon IS NULL) DESC,
+		    i.id_identificacao,
+		    t.categoria,
+		    t.nome_taxon
+	"""
+
+	conn = get_connection()
+
+	with conn.cursor() as cursor:
+		cursor.execute(sql)
+		resultados = cursor.fetchall()
+
+	conn.close()
+
+	#lista de ids sem repeticao
+	ids = sorted(set(linha["id_identificacao"] for linha in resultados))
+
+	#pega id selecionado no forms e passa pra int
+	id_selecionado = request.args.get("id", type=int)
+
+	if id_selecionado not in ids:
+		id_selecionado = ids[0] if ids else None
+
+	#mostra so a id escolhida
+	linhas = [
+		linha for linha in resultados
+		if linha["id_identificacao"] == id_selecionado
+	]
+
+	#pega as categorias sem repeticao
+	categorias = list(dict.fromkeys(
+		linha["categoria"]
+		for linha in linhas 
+		if linha["categoria"] is not None
+	))
+
+	return render_template("taxonomia.html", ids=ids, 
+		id_selecionado=id_selecionado, linhas=linhas, categorias=categorias
+		)
+
+
+
+		
     return render_template("taxonomia.html")
+    
 @app.route("/tempo")
 def tempo():
     return render_template("tempo.html")
