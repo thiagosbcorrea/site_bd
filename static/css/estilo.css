@@ -2,3 +2,48 @@
 .guia { color: #fff; padding: .8rem 1.2rem; text-decoration: none; }
 .guia:hover { background: rgba(255,255,255,.15); color: #fff; }
 .guia.ativa { background: #fbe9dc; color: #333; border-radius: .4rem; }
+
+.conservacao {
+  display: grid;
+  grid-template-columns: 1fr auto minmax(0, 460px) auto 1fr;
+  grid-template-areas:
+    ".    .         regular    .         ."
+    ".    .         seta-cima  .         ."
+    "ruim seta-esq  circulo    seta-dir  bom";
+  align-items: center;
+  gap: .5rem 1rem;
+}
+
+.card-regular { grid-area: regular; }
+.card-ruim    { grid-area: ruim; }
+.card-bom     { grid-area: bom; }
+.circulo      { grid-area: circulo; width: 100%; }
+.seta-cima    { grid-area: seta-cima; }
+.seta-esq     { grid-area: seta-esq; }
+.seta-dir     { grid-area: seta-dir; }
+
+.card-estado {
+  background: #fff;
+  border: 2px solid;
+  border-radius: .5rem;
+  padding: 1.2rem 1.4rem;
+}
+.card-estado h2 { font-size: 1.4rem; font-weight: 600; }
+.card-estado p  { color: #555; }
+
+.card-regular { border-color: #f0c040; }
+.card-ruim    { border-color: #e04b4b; }
+.card-bom     { border-color: #27ae60; }
+
+.seta { font-size: 2.5rem; justify-self: center; }
+.seta-cima { color: #c99a00; }
+.seta-esq  { color: #e04b4b; }
+.seta-dir  { color: #27ae60; }
+
+@media (max-width: 768px) {
+  .conservacao {
+    grid-template-columns: 1fr;
+    grid-template-areas: "regular" "circulo" "ruim" "bom";
+  }
+  .seta { display: none; }
+}

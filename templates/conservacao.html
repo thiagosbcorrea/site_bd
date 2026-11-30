@@ -4,5 +4,31 @@
 {% block subtitulo %}Compare a quantidade de fósseis em bom, regular e ruim estado de conservação.{% endblock %}
 
 {% block conteudo %}
- <p>Em construção.</p>
-{% endblock %} 
+<div class="conservacao">
+
+  <div class="card-estado card-regular">
+    <h2>Qualidade regular</h2>
+    <p>Descreva aqui o que caracteriza um fóssil de qualidade regular.</p>
+    <p>Na coleção temos um total de <strong>{{ totais.get('Regular', 0) }}</strong> em qualidade regular.</p>
+  </div>
+  <i class="bi bi-arrow-up seta seta-cima"></i>
+
+  <div class="card-estado card-ruim">
+    <h2>Qualidade ruim</h2>
+    <p>Descreva aqui o que caracteriza um fóssil de qualidade ruim.</p>
+    <p>Na coleção temos um total de <strong>{{ totais.get('Ruim', 0) }}</strong> em qualidade ruim.</p>
+  </div>
+  <i class="bi bi-arrow-left seta seta-esq"></i>
+
+  <img class="circulo" src="{{ url_for('static', filename='img/estado_conservacao.png') }}"
+       alt="Estados de conservação: regular, ruim e bom">
+
+  <i class="bi bi-arrow-right seta seta-dir"></i>
+  <div class="card-estado card-bom">
+    <h2>Qualidade boa</h2>
+    <p>Descreva aqui o que caracteriza um fóssil de qualidade boa.</p>
+    <p>Na coleção temos um total de <strong>{{ totais.get('Bom', 0) }}</strong> em qualidade boa.</p>
+  </div>
+
+</div>
+{% endblock %}
