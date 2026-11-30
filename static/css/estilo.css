@@ -150,3 +150,145 @@
   .segundo .plataforma { height: 120px; }
   .terceiro .plataforma { height: 100px; }
 }
+
+
+<!---- TAXONOMIA ---->
+.pagina-taxonomia {
+    display: grid;
+    grid-template-columns: 1fr 0.85fr 2.1fr;
+    gap: 25px;
+    min-height: 650px;
+    padding: 20px 0;
+}
+
+<!---- painel esquerdo ---->
+
+.explicacao-taxonomia {
+    background: white;
+    padding: 20px;
+    border-right: 2px solid #333;
+}
+
+.explicacao-taxonomia h3 {
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.explicacao-taxonomia p {
+    color: #666;
+    line-height: 1.7;
+}
+
+<!---- painel central ---->
+
+.painel-categorias {
+    background: white;
+    border: 1px solid #ccc;
+}
+
+.painel-categorias h3 {
+    background: #494d53;
+    color: white;
+    font-size: 18px;
+    padding: 12px;
+    margin: 0;
+}
+
+.categoria {
+    padding: 10px 18px;
+    border-bottom: 1px solid #ddd;
+    background: #f4f4f4;
+}
+
+.categoria:nth-child(even) {
+    background: white;
+}
+
+<!---- painel direito ---->
+
+.painel-identificacoes {
+    padding: 0 10px;
+}
+
+.descricao-consulta {
+    background: white;
+    padding: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.seletor-identificacao {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.seletor-identificacao label,
+.seletor-identificacao select {
+    background: white;
+    padding: 10px 20px;
+    border: 1px solid #ddd;
+}
+
+.dados-identificacao {
+    background: white;
+    padding: 12px 18px;
+    margin-bottom: 25px;
+}
+
+.associacoes {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.associacao {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    align-items: center;
+    gap: 10px;
+}
+
+.taxon-categoria,
+.taxon-nome {
+    background: white;
+    padding: 12px;
+    text-align: center;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.seta-associacao {
+    text-align: center;
+    font-size: 25px;
+}
+
+<!---- adaptação de telas menores ---->
+
+@media (max-width: 900px) {
+    .pagina-taxonomia {
+        grid-template-columns: 1fr;
+    }
+
+    .explicacao-taxonomia {
+        border-right: none;
+        border-bottom: 2px solid #333;
+    }
+}
+
+@media (max-width: 500px) {
+    .associacao {
+        grid-template-columns: 1fr;
+    }
+
+    .seta-associacao {
+        transform: rotate(90deg);
+    }
+
+    .seletor-identificacao {
+        flex-wrap: wrap;
+    }
+}
+
