@@ -4,5 +4,89 @@
 {% block subtitulo %}Busque fósseis e descubra os registros que contam a história da coleção.{% endblock %}
 
 {% block conteudo %}
- <p>Em construção.</p>
+
+<div class="pagina-consulta1">
+
+    <!-- painel lateral de filtros -->
+    <aside class="filtros-consulta1">
+        <h3>Filtros</h3>
+
+        <p>
+            Em breve, você poderá utilizar filtros para
+            explorar os registros da coleção.
+        </p>
+    </aside>
+
+    <!-- area dos cartoes -->
+    <section class="resultados-consulta1">
+
+        <div class="cabecalho-resultados">
+            <h2>Fósseis da coleção</h2>
+
+            <p>
+                Total de registros: {{ total_resultados }}
+            </p>
+        </div>
+
+        <div class="grade-fosseis">
+
+            {% for fossil in fosseis %}
+
+                <article class="card-fossil">
+
+                    <h3>
+                        ID: {{ fossil.n_tombamento }}
+                    </h3>
+
+                    <p>
+                        <strong>Estado:</strong>
+                        {{ fossil.estado_conservacao or "Não informado" }}
+
+                        <strong>Identificação:</strong>
+                        {{ fossil.situacao_identificacao or "Não informada" }}
+                    </p>
+
+                    <p>
+                        <strong>Determinador:</strong>
+                        {{ fossil.determinador or "Não informado" }}
+                    </p>
+
+                    <p>
+                        <strong>Município:</strong>
+                        {{ fossil.municipio or "Não informado" }}
+                    </p>
+
+                    <p>
+                        <strong>Localidade:</strong>
+                        {{ fossil.localidade or "Não informada" }}
+                    </p>
+
+                    <p>
+                        <strong>Data:</strong>
+                        {{ fossil.data_coleta or "Não informada" }}
+                    </p>
+
+                    <p>
+                        <strong>Unidade:</strong>
+                        {{ fossil.unidade or "Não informada" }}
+                    </p>
+
+                    <p>
+                        <strong>Idade:</strong>
+                        {{ fossil.idade_geologica or "Não informada" }}
+                    </p>
+
+                </article>
+
+            {% else %}
+
+                <p>Nenhum fóssil encontrado.</p>
+
+            {% endfor %}
+
+        </div>
+    </section>
+
+</div>
+
 {% endblock %}
