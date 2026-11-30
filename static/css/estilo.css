@@ -292,3 +292,120 @@
     }
 }
 
+
+
+
+<!---- INICIO ---->
+
+.pagina-consulta1 {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 25px;
+    padding: 15px 0;
+    align-items: start;
+}
+
+<!---- painel lateral ---->
+
+.filtros-consulta1 {
+    background: white;
+    min-height: 500px;
+    padding: 20px;
+    border-right: 2px solid #333;
+}
+
+.filtros-consulta1 h3 {
+    text-align: center;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.filtros-consulta1 p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+<!---- cabecalho dos resultados ---->
+
+.cabecalho-resultados {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.cabecalho-resultados h2 {
+    font-size: 22px;
+}
+
+.cabecalho-resultados p {
+    color: #666;
+}
+
+<!---- grade dos cartoees ---->
+
+.grade-fosseis {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+<!---- cartao individual ---->
+
+.card-fossil {
+    background: white;
+    border: 2px solid #d58a42;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+}
+
+.card-fossil h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.card-fossil p {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.card-fossil strong {
+    color: #444;
+}
+
+
+@media (max-width: 1100px) {
+    .grade-fosseis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .pagina-consulta1 {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros-consulta1 {
+        min-height: auto;
+        border-right: none;
+        border-bottom: 2px solid #333;
+    }
+
+    .grade-fosseis {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+
+
+
