@@ -1,6 +1,6 @@
 import yaml
 import pymysql
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -17,7 +17,48 @@ def get_connection():
 
 @app.route("/")
 def inicio():
-    return render_template("inicio.html")
+
+	sql = """
+		SELECT
+		    f.n_tombamento,
+		    f.estado_conservacao,
+		    i.situacao_identificacao,
+		    i.determinador,
+		    i.ano_determinacao,
+		    c.data_coleta,
+		    l.municipio,
+		    l.localidade,
+		    cg.unidade,
+		    cg.idade_geologica,
+		    COUNT(*) OVER() AS total_resultados
+		FROM fossil AS f
+		INNER JOIN identificacao_taxonomica AS i
+		    ON i.id_identificacao = f.fk_Identificacao_Taxonomica_id_identificacao
+		INNER JOIN coleta AS c
+		    ON c.id_coleta = f.fk_Coleta_id_coleta
+		INNER JOIN localizacao AS l
+		    ON l.id_localizacao = c.fk_Localizacao_id_localizacao
+		INNER JOIN contexto_geologico AS cg
+		    ON cg.id_contexto = c.fk_Contexto_Geologico_id_contexto
+		ORDER BY f.n_tombamento
+	"""
+	conn = get_connection()
+
+	with conn.cursor() as cursor:
+		cursor.execute(sql)
+		fosseis = cursor.fetchall()
+	
+	conn.close()
+
+	#pega primeiro valor da primeira linha retornada em fosseis
+	total_resultados = (
+		fosseis[0]["total_resultados"] if fosseis else 0)
+
+	return render_template(
+		"inicio.html", fosseis=fosseis, total_resultados=total_resultados
+	)
+
+
 @app.route("/mapa")
 def mapa():
     return render_template("mapa.html")
