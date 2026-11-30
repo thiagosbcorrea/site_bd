@@ -34,9 +34,7 @@ def conservacao():
 @app.route("/maiores")
 def maiores():
     return render_template("maiores.html")
-@app.route("/ranking")
-def ranking():
-    return render_template("ranking.html")
+
 
 
 if __name__ == "__main__":
