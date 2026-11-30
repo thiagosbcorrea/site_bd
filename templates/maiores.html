@@ -4,5 +4,74 @@
 {% block subtitulo %}Conheça as coletas que mais contribuíram com fósseis para o acervo.{% endblock %}
 
 {% block conteudo %}
- <p>Em construção.</p>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/COLAR.css') }}">
+
+<div class="pagina-maiores">
+
+ {% if coletas|length >= 3 %}
+ 
+ <section class="podio">
+  
+  <!-- 2 lugar -->
+  
+  <div class="posicao segundo">
+   <div class="card-coleta">
+    <h3>Coleta {{ coletas[1].id_coleta }} </h3>
+    <p>Data: {{ coletas[1].data_coleta }} </p>
+    <p class="quantidade">
+     {{ coletas[1].total_fosseis }} fosseis
+    </p>
+   </div>
+
+   <div class="plataforma">
+    <span class="medalha">2° </span>
+   </div>
+  </div>
+
+  <!-- 1 lugar -->
+  
+   <div class="posicao primeiro">
+   <div class="card-coleta">
+    <h3>Coleta {{ coletas[0].id_coleta }} </h3>
+    <p>Data: {{ coletas[0].data_coleta }} </p>
+    <p class="quantidade">
+     {{ coletas[0].total_fosseis }} fosseis
+    </p>
+   </div>
+
+   <div class="plataforma">
+    <span class="medalha">1°</span>
+   </div>
+  </div>
+   
+ 
+  <!-- 3 lugar -->
+  
+   <div class="posicao terceiro">
+   <div class="card-coleta">
+    <h3>Coleta {{ coletas[2].id_coleta }} </h3>
+    <p>Data: {{ coletas[2].data_coleta }} </p>
+    <p class="quantidade">
+     {{ coletas[2].total_fosseis }} fosseis
+    </p>
+   </div>
+
+   <div class="plataforma">
+    <span class="medalha">3°</span>
+   </div>
+  </div>
+
+ </section>
+
+ {% elif coletas|length > 0 %}
+  <p>Não há coletas suficientes para montar o pódio</p>
+ {% else %}
+  <p>Não foram encontradas coletas acima da média.</p>
+ {% endif %}
+
+</div>
+
+{% endblock %}
+
 {% endblock %}
