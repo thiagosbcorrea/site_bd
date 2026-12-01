@@ -1,6 +1,9 @@
 import yaml
 import pymysql
+import folium
+import json
 from flask import Flask, render_template, request
+from branca.element import Element
 
 app = Flask(__name__)
 
@@ -61,7 +64,113 @@ def inicio():
 
 @app.route("/mapa")
 def mapa():
-    return render_template("mapa.html")
+	#foram adicionados c.latitude e c.longitude para facilitar a entrada das coordenadas no mapa
+	sql = """
+		SELECT
+		    c.id_coleta,
+		    c.data_coleta,
+		    c.latitude
+		    c.longitude
+		    co.nome_completo AS coletor,
+		    l.municipio,
+		    l.localidade,
+		    COUNT(*) OVER() AS total_resultados
+		FROM realiza AS r
+		INNER JOIN coletor AS co
+		    ON co.id_coletor = r.fk_Coletor_id_coletor
+		INNER JOIN coleta AS c
+		    ON c.id_coleta = r.fk_Coleta_id_coleta
+		INNER JOIN localizacao AS l
+		    ON l.id_localizacao = c.fk_Localizacao_id_localizacao
+		ORDER BY c.id_coleta, co.nome_completo
+	"""
+	conn = get_connection()
+
+	with conn.cursor() as cursor:
+		cursor.execute(sql)
+		resultados = cursor.fetchall()
+
+	conn.close()
+
+	#agrupando linhas por municipio e coleta
+	municipios = {}
+
+	for linha in resultados:
+		nome_municipio = linha["municipio"] or "Não informado"
+		if nome_municipio not in municipios:
+			municipios[nome_municipio] = {
+				"municipio": nome_municipio,
+				"coletas": {}
+			}
+			
+		coletas_municipio = municipios[nome_municipio]["coletas"]
+		
+		id_coleta = linha["id_coleta"]
+		
+		if id_coleta not in coletas_municipio:
+			coletas_municipio[id_coleta] = {
+				"id_coleta": id_coleta,
+				"data_coleta": linha["data_coleta"],
+				"localidade": linha["localidade"],
+				"coletores": [],
+				"latitude": linha["latitude"],
+				"longitude": linha["longitude"]
+			}
+		
+		coletas_municipio[id_coleta]["coletores"].append(linha["coletor"])
+	
+	#converte o agruoamento em lista
+	municipios_lista = []
+
+	for nome, dados in municipios.items(): coletas_municipio = list(dados["coletas"].values())
+		
+	#coordenadas validasp ro mapa
+	coordenadas = [
+		(float(coleta["latitude"]), float(coleta["longitude"]))
+		for coleta in coletas_municipio
+		if coleta["latitude"] is not None and
+		coleta["longitude"] is not None
+	]
+
+	#calcula posicao media pro marcardor
+	if coordenadas:
+		latitude_media = sum(
+			ponto[0] for ponto in coordenadas) / len(coordenadas)
+
+		longitude_media = sum(
+			ponto[1] for ponto in coordenadas) / len(coordenadas)
+	else:
+			latitude_media = None
+			longitude_media = None
+
+	municipios_lista.append({
+		"municipio": nome,
+		"coletas": coletas_municipio,
+		"latitude": latitude_media,
+		"longitude": longitude_media
+	})
+
+	#municipios que podem aparecer
+	municipios_mapa = [
+		municipio for municipio in municipios_lista
+		if municipio["latitude"] is not None and
+		municipio["longitude"] is not None
+	]
+	
+	#cria o mapa finalmente
+	mapa = folium.Map(
+		location=[-7,2, -39,5],
+		zoom_start=6
+	)
+	
+	#macadores
+	#clica - envia o municipio
+	#script do js com element do branca
+	#ajust mapa pra localidade
+	
+	mapa.save("static/mapa.mapa.html")
+		
+	return render_template("mapa.html", municipios = municipios.lista, municipios_mapa = municipios_mapa)
     
 @app.route("/taxonomia")
 def taxonomia():
