@@ -62,6 +62,8 @@ def inicio():
 	)
 
 
+
+
 @app.route("/mapa")
 def mapa():
 	#foram adicionados c.latitude e c.longitude para facilitar a entrada das coordenadas no mapa
@@ -206,7 +208,11 @@ def mapa():
 	mapa.save("static/mapa.mapa.html")
 		
 	return render_template("mapa.html", municipios = municipios.lista, municipios_mapa = municipios_mapa)
-    
+
+
+
+
+
 @app.route("/taxonomia")
 def taxonomia():
 	sql = """
@@ -279,10 +285,43 @@ def taxonomia():
 
 		
     return render_template("taxonomia.html")
-    
+
+
+
+
+
+
+
 @app.route("/tempo")
 def tempo():
-    return render_template("tempo.html")
+	with get_connection() as conn:
+		with conn.cursor() as cursor:
+			sql = """
+				SELECT
+				    cg.unidade,
+				    cg.idade_geologica,
+				    COUNT(DISTINCT f.n_tombamento) AS total_fosseis,
+				    COUNT(DISTINCT c.id_coleta) AS total_coletas,
+				    COALESCE(SUM(f.n_pecas), 0) AS total_pecas
+				FROM contexto_geologico AS cg
+				INNER JOIN coleta AS c
+				    ON c.fk_Contexto_Geologico_id_contexto = cg.id_contexto
+				INNER JOIN fossil AS f
+				    ON f.fk_Coleta_id_coleta = c.id_coleta
+				GROUP BY
+				    cg.id_contexto,
+				    cg.unidade,
+				    cg.idade_geologica
+				ORDER BY total_fosseis DESC;
+			"""
+			cursor.execute(sql)
+			resultados = cursor.fetchall()
+			
+    return render_template("tempo.html", resultados=resultados)
+
+
+
+
 @app.route("/conservacao")
 def conservacao():
 
