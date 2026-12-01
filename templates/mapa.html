@@ -1,13 +1,17 @@
+
 {% extends "base.html" %}
 
 {% block titulo %}Mapa de coletas{% endblock %}
-{% block subtitulo %}Explore os locais de coleta e descubra de onde vêm os fósseis.{% endblock %}
+
+{% block subtitulo %}
+Explore os locais de coleta e descubra de onde vêm os fósseis.
+{% endblock %}
 
 {% block conteudo %}
 
 <div class="pagina-coletores">
 
-    <!-- mapa -->
+    <!-- Mapa -->
     <section class="area-mapa">
 
         <div class="titulo-mapa">
@@ -22,7 +26,7 @@
 
     </section>
 
-    <!-- painel direito -->
+    <!-- Painel direito -->
     <section class="area-detalhes">
 
         <div class="texto-municipio">
@@ -57,13 +61,14 @@
 
 </div>
 
-<!-- dados enviados pelo python -->
+<!-- Dados enviados pelo Python -->
 <script id="dados-municipios" type="application/json">
     {{ municipios | tojson }}
 </script>
 
 <script>
 
+    // Recuperando os dados enviados pelo Flask
     const municipios = JSON.parse(
         document.getElementById("dados-municipios").textContent
     );
@@ -72,6 +77,7 @@
         "lista-coletas-municipio"
     );
 
+    // Criando elementos HTML com seus textos
     function criarTexto(tag, texto) {
 
         const elemento = document.createElement(tag);
@@ -81,13 +87,17 @@
         return elemento;
     }
 
+    // Exibindo as informacoes do municipio selecionado
     function mostrarMunicipio(nomeMunicipio) {
+
+        console.log("Procurando municipio:", nomeMunicipio);
 
         const municipio = municipios.find(
             item => item.municipio === nomeMunicipio
         );
 
         if (!municipio) {
+            console.log("Municipio nao encontrado!");
             return;
         }
 
@@ -109,6 +119,7 @@
 
         painel.appendChild(quantidade);
 
+        // Percorrendo as coletas do municipio
         municipio.coletas.forEach(function(coleta) {
 
             const card = document.createElement("article");
@@ -149,19 +160,35 @@
 
     }
 
-    // recebe o município enviado pelo mapa
+    // Recebendo mensagens enviadas pelo mapa
     window.addEventListener("message", function(event) {
+
+        console.log(
+            "Mensagem recebida pela pagina:",
+            event.data
+        );
 
         if (
             event.data &&
             typeof event.data.municipio === "string"
         ) {
-
             mostrarMunicipio(event.data.municipio);
-
         }
 
     });
+
+    window.addEventListener("message", function(event) {
+
+    console.log("Mensagem recebida pela pagina:", event.data);
+
+    if (
+        event.data &&
+        typeof event.data.municipio === "string"
+    ) {
+        mostrarMunicipio(event.data.municipio);
+    }
+
+});
 
 </script>
 
