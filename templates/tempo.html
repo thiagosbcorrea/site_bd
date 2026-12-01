@@ -4,5 +4,70 @@
 {% block subtitulo %}Viaje pela história da Terra e veja a distribuição dos fósseis no tempo.{% endblock %}
 
 {% block conteudo %}
- <p>Em construção.</p>
+
+<div class="tempo-container">
+
+    <div class="tempo-introducao">
+        <h2>Quantidade de fósseis por unidade geológica</h2>
+        <p>
+            Explore os contextos geológicos presentes na coleção,
+            observando a quantidade de fósseis, coletas e peças
+            associadas a cada unidade.
+        </p>
+    </div>
+
+    <div class="tempo-legenda">
+        <span>Unidades geológicas</span>
+        <span>Resultados da consulta</span>
+    </div>
+
+    <div class="tempo-faixas">
+
+        {% for resultado in resultados %}
+
+        <div class="tempo-faixa">
+
+            <div class="tempo-idade">
+                {{ resultado.idade_geologica }}
+            </div>
+
+            <div class="tempo-unidade">
+                <h3>{{ resultado.unidade }}</h3>
+            </div>
+
+            <div class="tempo-fosseis">
+                <span class="tempo-numero">
+                    {{ resultado.total_fosseis }}
+                </span>
+                <span class="tempo-label">Fósseis</span>
+            </div>
+
+            <div class="tempo-detalhes">
+
+                <div>
+                    <span class="tempo-label">Coletas</span>
+                    <strong>{{ resultado.total_coletas }}</strong>
+                </div>
+
+                <div>
+                    <span class="tempo-label">Peças</span>
+                    <strong>{{ resultado.total_pecas }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% if not resultados %}
+        <p class="tempo-vazio">
+            Nenhum resultado encontrado para esta consulta.
+        </p>
+    {% endif %}
+
+</div>
+
 {% endblock %}
