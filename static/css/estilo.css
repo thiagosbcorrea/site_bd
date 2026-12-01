@@ -404,6 +404,108 @@
     }
 }
 
+<!---- MAPA ---->
+
+.pagina-coletores {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 25px;
+    align-items: start;
+    padding: 15px 0;
+}
+
+/* mapa */
+
+.area-mapa {
+    min-width: 0;
+}
+
+.titulo-mapa {
+    background: white;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.mapa-iframe {
+    width: 100%;
+    height: 520px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+}
+
+/* painel da direita */
+
+.area-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.texto-municipio {
+    background: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.texto-municipio h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.texto-municipio p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* título do município selecionado */
+
+.titulo-municipio-selecionado {
+    font-size: 23px;
+    margin-bottom: 15px;
+    color: #7c481a;
+}
+
+/* Cartões */
+
+.card-detalhes {
+    background: white;
+    border: 2px solid #d58a42;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.card-detalhes h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.card-detalhes p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.mensagem-inicial {
+    background: white;
+    padding: 20px;
+    text-align: center;
+    color: #666;
+}
+
+
+@media (max-width: 900px) {
+
+    .pagina-coletores {
+        grid-template-columns: 1fr;
+    }
+
+    .mapa-iframe {
+        height: 400px;
+    }
+}
 
 
 
