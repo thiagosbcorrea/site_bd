@@ -4,5 +4,165 @@
 {% block subtitulo %}Explore os locais de coleta e descubra de onde vêm os fósseis.{% endblock %}
 
 {% block conteudo %}
- <p>Em construção.</p>
+
+<div class="pagina-coletores">
+
+    <!-- mapa -->
+    <section class="area-mapa">
+
+        <div class="titulo-mapa">
+            Municípios com coletas registradas
+        </div>
+
+        <iframe
+            src="{{ url_for('static', filename='coletores_mapa.html') }}"
+            class="mapa-iframe"
+            title="Mapa dos municípios com coletas">
+        </iframe>
+
+    </section>
+
+    <!-- painel direito -->
+    <section class="area-detalhes">
+
+        <div class="texto-municipio">
+
+            <h3>Explore os municípios</h3>
+
+            <p>
+                Clique no marcador de um município para
+                conhecer as coletas realizadas e os
+                profissionais que participaram.
+            </p>
+
+            <p>
+                <strong>Municípios registrados:</strong>
+                {{ municipios|length }}
+            </p>
+
+        </div>
+
+        <div id="lista-coletas-municipio">
+
+            <div class="mensagem-inicial">
+                <p>
+                    Selecione um município no mapa para
+                    visualizar suas coletas.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- dados enviados pelo python -->
+<script id="dados-municipios" type="application/json">
+    {{ municipios | tojson }}
+</script>
+
+<script>
+
+    const municipios = JSON.parse(
+        document.getElementById("dados-municipios").textContent
+    );
+
+    const painel = document.getElementById(
+        "lista-coletas-municipio"
+    );
+
+    function criarTexto(tag, texto) {
+
+        const elemento = document.createElement(tag);
+
+        elemento.textContent = texto;
+
+        return elemento;
+    }
+
+    function mostrarMunicipio(nomeMunicipio) {
+
+        const municipio = municipios.find(
+            item => item.municipio === nomeMunicipio
+        );
+
+        if (!municipio) {
+            return;
+        }
+
+        painel.replaceChildren();
+
+        const titulo = criarTexto(
+            "h2",
+            nomeMunicipio
+        );
+
+        titulo.className = "titulo-municipio-selecionado";
+
+        painel.appendChild(titulo);
+
+        const quantidade = criarTexto(
+            "p",
+            "Total de coletas: " + municipio.coletas.length
+        );
+
+        painel.appendChild(quantidade);
+
+        municipio.coletas.forEach(function(coleta) {
+
+            const card = document.createElement("article");
+
+            card.className = "card-detalhes";
+
+            card.appendChild(
+                criarTexto(
+                    "h3",
+                    "Coleta " + coleta.id_coleta
+                )
+            );
+
+            card.appendChild(
+                criarTexto(
+                    "p",
+                    "Data: " + (coleta.data_coleta || "Não informada")
+                )
+            );
+
+            card.appendChild(
+                criarTexto(
+                    "p",
+                    "Localidade: " + (coleta.localidade || "Não informada")
+                )
+            );
+
+            card.appendChild(
+                criarTexto(
+                    "p",
+                    "Coletores: " + coleta.coletores.join(", ")
+                )
+            );
+
+            painel.appendChild(card);
+
+        });
+
+    }
+
+    // recebe o município enviado pelo mapa
+    window.addEventListener("message", function(event) {
+
+        if (
+            event.data &&
+            typeof event.data.municipio === "string"
+        ) {
+
+            mostrarMunicipio(event.data.municipio);
+
+        }
+
+    });
+
+</script>
+
 {% endblock %}
