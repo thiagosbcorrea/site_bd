@@ -164,9 +164,44 @@ def mapa():
 	)
 	
 	#macadores
+	for municipio in municipios_mapa:
+		marcador = folium.Marker(
+			location=[
+				municipio["latitude"],
+				municipio["longitude"]
+			],
+			tooltip=municipio["municipio"],
+			icon=folium.Icon(
+				color="orange",
+				icon="info-sign"
+			)
+		)
+		marcador.add_to(mapa)
+
+	
 	#clica - envia o municipio
-	#script do js com element do branca
+	codigo = json.dumps(municipio["municipio"])
+
+	script = Element(f"""
+		<script>
+			{marcador.get_name()}.on('click', function() {{
+				window.parent.postMessage(
+					{{municipio: {codigo}}},
+					'*'
+				);
+			}});
+		</script>
+	""")
+	mapa.get_root().html.add_child(script)
+
+	
 	#ajust mapa pra localidade
+	if municipios_mapa:
+		pontos = [
+			[municipio["latitude"], municipio["longitude"]]
+			for municipio in municipios_mapa
+		]
+		mapa.fit_bounds(pontos)
 	
 	mapa.save("static/mapa.mapa.html")
 		
