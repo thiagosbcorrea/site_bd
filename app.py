@@ -2,6 +2,7 @@ import yaml
 import pymysql
 import folium
 import json
+from pathlib import Path
 from flask import Flask, render_template, request
 from branca.element import Element
 from branca.element import MacroElement
@@ -9,16 +10,16 @@ from jinja2 import Template
 
 app = Flask(__name__)
 
-with open("config.yaml") as f:
+with (Path(__file__).resolve().parent / "config.yaml").open(encoding="utf-8") as f:
     cfg = yaml.safe_load(f)
 
 def get_connection():
     return pymysql.connect(
-        host="localhost",
-        port=3306,
-        user=cfg["database"]["username"],
-        password=cfg["database"]["password"],
-        database=cfg["database"]["name"],
+        host=cfg["host"],
+        port=cfg["port"],
+        user=cfg["user"],
+        password=cfg["password"],
+        database=cfg["database"],
         charset="utf8mb4",
         cursorclass=pymysql.cursors.DictCursor,
     )

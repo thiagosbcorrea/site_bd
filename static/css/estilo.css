@@ -1,12 +1,12 @@
 
-<!---- barra navagacao ---->
+/* barra navegacao */
 .barra-laranja { background: #f56f12; }
 .guia { color: #fff; padding: .8rem 1.2rem; text-decoration: none; }
 .guia:hover { background: rgba(255,255,255,.15); color: #fff; }
 .guia.ativa { background: #fbe9dc; color: #333; border-radius: .4rem; }
 
 
-<!---- CONSERVACAO ---->
+/* CONSERVACAO */
 
 .conservacao {
   display: grid;
@@ -53,7 +53,7 @@
   .seta { display: none; }
 }
 
-<!---- MAIORES ---->
+/* MAIORES */
 .pagina-maiores {
   padding: 30px 10px;
 }
@@ -152,7 +152,7 @@
 }
 
 
-<!---- TAXONOMIA ---->
+/* TAXONOMIA */
 .pagina-taxonomia {
     display: grid;
     grid-template-columns: 1fr 0.85fr 2.1fr;
@@ -161,7 +161,7 @@
     padding: 20px 0;
 }
 
-<!---- painel esquerdo ---->
+/* painel esquerdo */
 
 .explicacao-taxonomia {
     background: white;
@@ -179,7 +179,7 @@
     line-height: 1.7;
 }
 
-<!---- painel central ---->
+/* painel central */
 
 .painel-categorias {
     background: white;
@@ -204,7 +204,7 @@
     background: white;
 }
 
-<!---- painel direito ---->
+/* painel direito */
 
 .painel-identificacoes {
     padding: 0 10px;
@@ -265,7 +265,7 @@
     font-size: 25px;
 }
 
-<!---- adaptação de telas menores ---->
+/* adaptacao de telas menores */
 
 @media (max-width: 900px) {
     .pagina-taxonomia {
@@ -295,7 +295,7 @@
 
 
 
-<!---- INICIO ---->
+/* INICIO */
 
 .pagina-consulta1 {
     display: grid;
@@ -305,7 +305,7 @@
     align-items: start;
 }
 
-<!---- painel lateral ---->
+/* painel lateral */
 
 .filtros-consulta1 {
     background: white;
@@ -326,7 +326,7 @@
     line-height: 1.6;
 }
 
-<!---- cabecalho dos resultados ---->
+/* cabecalho dos resultados */
 
 .cabecalho-resultados {
     display: flex;
@@ -344,7 +344,7 @@
     color: #666;
 }
 
-<!---- grade dos cartoees ---->
+/* grade dos cartoes */
 
 .grade-fosseis {
     display: grid;
@@ -352,7 +352,7 @@
     gap: 20px;
 }
 
-<!---- cartao individual ---->
+/* cartao individual */
 
 .card-fossil {
     background: white;
@@ -404,7 +404,7 @@
     }
 }
 
-<!---- MAPA ---->
+/* MAPA */
 
 .pagina-coletores {
     display: grid;
