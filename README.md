@@ -9,7 +9,11 @@
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 
-![Prévia do protótipo](3-prototipo-figma/1-inicio.png)
+## Demonstração
+
+[![Assista à demonstração do protótipo](3-prototipo-figma/1-inicio.png)](https://drive.google.com/file/d/1LOdaqdTkPriI_5jrT5VxC-BeZOD1JyaQ/view?usp=sharing)
+
+[▶ Assistir ao vídeo de demonstração](https://drive.google.com/file/d/1LOdaqdTkPriI_5jrT5VxC-BeZOD1JyaQ/view?usp=sharing)
 
 </div>
 
