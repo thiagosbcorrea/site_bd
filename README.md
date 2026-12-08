@@ -19,7 +19,7 @@
 
 Este repositório reúne o protótipo funcional desenvolvido como trabalho final na disciplina de **Banco de Dados 1** da UFRJ, sob orientação da professora **Vivian Santos Silva**.
 
-O objetivo foi percorrer o ciclo completo de um sistema de banco de dados: modelagem(Conceitual e Lógica), criação e população do banco, consultas em SQL e, por fim, uma aplicação web local que apresenta o resultado dessas consultas de forma visual.
+O objetivo foi percorrer o ciclo completo de um banco de dados: modelagem(Conceitual e Lógica), criação e população do banco, consultas em SQL e, por fim, uma aplicação web local que apresenta o resultado dessas consultas de forma visual.
 
 O tema do trabalho é a **Coleção de Macrofósseis do Instituto de Geociências da UFRJ (IGEO)**.
 
@@ -46,7 +46,7 @@ Cada guia da aplicação apresenta uma consulta ou parte de uma consulta, de for
 
 ## Protótipo de design (Figma)
 
-Antes da implementação, as telas foram desenhadas no Figma. A aplicação final segue esse protótipo.
+Antes da implementação, as telas foram criadas no Figma, cada visualização foi pensada individualmente e são baseadas nas conslutas realizadas no BD, como requisito do trabalho. A aplicação final segue esse protótipo.
 
 | | |
 |---|---|
@@ -71,7 +71,7 @@ Antes da implementação, as telas foram desenhadas no Figma. A aplicação fina
 ```
 Navegador → Flask (app.py) → PyMySQL → MySQL
                 ↓
-        Template HTML (Jinja) → página renderizada
+        Template HTML → página renderizada
 ```
 
 Cada guia é uma rota do Flask que executa uma consulta SQL, recebe o resultado como lista de dicionários e entrega os dados a um template HTML, que herda o cabeçalho e o menu de um template base.
@@ -142,7 +142,7 @@ Abra o `app.py` e pressione **F5** (ou rode `python app.py`). O terminal mostrar
 **Disciplina:** Banco de Dados 1 · UFRJ · SEMESTRE : 2026.2
 
 ## Referências e Créditos
-Documentação Oficial e Ferramentas
+Documentação Oficial e Ferramentas =
 • Flask: Documentação Oficial
 • Jinja: Template Designer Documentation
 • PyMySQL: Documentação PyMySQL
@@ -151,7 +151,7 @@ Documentação Oficial e Ferramentas
 • Flask-Leaflet: flask-leaflet · PyPI
 • Folium: Documentação do Folium
 
-Tutoriais e Vídeos de Apoio
+Tutoriais e Vídeos de Apoio =
 • Artigo: Python Folium: Create Web Maps From Your Data – Real Python
 • Vídeo: O tutorial mais completo sobre como criar MAPAS no PYTHON utilizando a biblioteca FOLIUM!
 • Vídeo: Aprenda Flask em 10min (Criar Sites em Python)
