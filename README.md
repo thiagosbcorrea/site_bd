@@ -17,25 +17,29 @@
 
 ## Sobre o projeto
 
-Este repositório reúne o protótipo funcional desenvolvido na disciplina de **Banco de Dados 1** da UFRJ, sob orientação da professora **[NOME DA PROFESSORA]**.
+Este repositório reúne o protótipo funcional desenvolvido como trabalho final na disciplina de **Banco de Dados 1** da UFRJ, sob orientação da professora **Vivian Santos Silva**.
 
-O objetivo foi percorrer o ciclo completo de um sistema de banco de dados: modelagem, criação e população do banco, consultas em SQL e, por fim, uma aplicação web que apresenta o resultado dessas consultas de forma visual.
+O objetivo foi percorrer o ciclo completo de um sistema de banco de dados: modelagem(Conceitual e Lógica), criação e população do banco, consultas em SQL e, por fim, uma aplicação web local que apresenta o resultado dessas consultas de forma visual.
 
 O tema do trabalho é a **Coleção de Macrofósseis do Instituto de Geociências da UFRJ (IGEO)**.
 
 ## Origem dos dados
 
-[ESCREVA AQUI, EM 3 A 5 LINHAS, COMO OS DADOS FORAM OBTIDOS: de onde vieram os registros da coleção, quem forneceu, como foram organizados e tratados antes de entrar no banco.]
+Os dados foram obtidos através do contato direto com a Coleção de Macrofósseis. Confira o dataset: 
+
+[Ver o dataset (CSV)](1-Dataset/dataset_sujo.csv)
+
+Com esses dados e algumas trocas com a equipe da coleção foi possível realizar a modelagem e os requisitos para o BD.
 
 ## O que o protótipo mostra
 
-Cada guia da aplicação apresenta uma consulta ou parte de uma consulta, de uma forma diferente:
+Cada guia da aplicação apresenta uma consulta ou parte de uma consulta, de formas diferentes usando um teor de divulgação científica:
 
 | Guia | O que apresenta |
 |---|---|
-| Início | Busca e visão geral da coleção |
-| Mapa de coletas | Pontos de coleta plotados em mapa interativo |
-| Taxonomia | Classificação dos fósseis |
+| Início | Busca e visão geral dos fósseis da coleção |
+| Mapa de coletas | Pontos de coletas e suas descrições plotados em mapa interativo |
+| Taxonomia | Classificação dos fósseis já realizadas |
 | Tempo geológico | Distribuição dos fósseis ao longo do tempo geológico |
 | Conservação | Quantidade de fósseis em estado de conservação bom, regular e ruim |
 | Maiores coletas | Ranking das maiores coletas |
@@ -47,11 +51,11 @@ Antes da implementação, as telas foram desenhadas no Figma. A aplicação fina
 | | |
 |---|---|
 | **1. Início** | **2. Mapa de coletas** |
-| ![Início](docs/prototipo/1-inicio.png) | ![Mapa de coletas](docs/prototipo/2-mapa-de-coletas.png) |
+| ![Início](docs/3-prototipo-figma/1-inicio.png) | ![Mapa de coletas](docs/3-prototipo-figma/2-mapa-de-coletas.png) |
 | **3. Taxonomia** | **4. Tempo geológico** |
-| ![Taxonomia](docs/prototipo/3-taxonomia.png) | ![Tempo geológico](docs/prototipo/4-tempo-geologico.png) |
+| ![Taxonomia](docs/3-prototipo-figma/3-taxonomia.png) | ![Tempo geológico](docs/3-prototipo-figma/4-tempo-geologico.png) |
 | **5. Conservação** | **6. Maiores coletas** |
-| ![Conservação](docs/prototipo/5-conservacao.png) | ![Maiores coletas](docs/prototipo/6-maiores-coletas.png) |
+| ![Conservação](docs/3-prototipo-figma/5-conservacao.png) | ![Maiores coletas](docs/3-prototipo-figma/6-maiores-coletas.png) |
 
 ## Tecnologias
 
@@ -59,7 +63,7 @@ Antes da implementação, as telas foram desenhadas no Figma. A aplicação fina
 - **Flask**, servidor web e rotas
 - **PyMySQL**, conexão entre o Python e o MySQL
 - **MySQL**, banco de dados relacional (`fossil_ufrj`)
-- **Folium**, mapas interativos
+- **Folium**, mapa interativos
 - **Bootstrap 5**, layout e componentes visuais
 
 ## Arquitetura
@@ -74,6 +78,9 @@ Cada guia é uma rota do Flask que executa uma consulta SQL, recebe o resultado 
 
 ```
 site_bd/
+├──1-Dataset            Dataset recebido em xlsx e csv
+├──2-Arquivos_SQL       Scripts para criar e popular o BD localmente
+├──3-prototipo-figma    As 6 primeiras telas criadas np figma
 ├── app.py              rotas e consultas SQL
 ├── requirements.txt    dependências do projeto
 ├── templates/          páginas HTML (base.html + uma por guia)
@@ -133,13 +140,12 @@ Abra o `app.py` e pressione **F5** (ou rode `python app.py`). O terminal mostrar
 
 | Nome | GitHub |
 |---|---|
-| Thiago | [@thiagosbcorrea](https://github.com/thiagosbcorrea) |
-| [NOME DO INTEGRANTE] | [@usuario](https://github.com/usuario) |
-| [NOME DO INTEGRANTE] | [@usuario](https://github.com/usuario) |
+| Thiago Simões Blandi Correa | [@thiagosbcorrea](https://github.com/thiagosbcorrea) |
+| Luciana dos Santos Socal | [@lucianasocal](https://github.com/lucianasocal) |
+
 
 **Professora:** [NOME DA PROFESSORA]
-**Disciplina:** Banco de Dados 1 · UFRJ · [SEMESTRE, ex.: 2026.2]
+**Disciplina:** Banco de Dados 1 · UFRJ · SEMESTRE : 2026.2
 
-## Agradecimentos
+## Referencias
 
-[OPCIONAL: monitores, Instituto de Geociências, responsáveis pela coleção.]
