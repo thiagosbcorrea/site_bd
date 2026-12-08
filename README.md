@@ -9,7 +9,7 @@
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
 
-![Prévia do protótipo](docs/prototipo/1-inicio.png)
+![Prévia do protótipo](3-prototipo-figma/1-inicio.png)
 
 </div>
 
@@ -27,7 +27,7 @@ O tema do trabalho é a **Coleção de Macrofósseis do Instituto de Geociência
 
 Os dados foram obtidos através do contato direto com a Coleção de Macrofósseis. Confira o dataset: 
 
-[Ver o dataset (CSV)](1-Dataset/dataset_sujo.csv)
+[Ver o dataset (CSV)](1-Dataset/Dataset_sujo.csv)
 
 Com esses dados e algumas trocas com a equipe da coleção foi possível realizar a modelagem e os requisitos para o BD.
 
@@ -51,11 +51,11 @@ Antes da implementação, as telas foram desenhadas no Figma. A aplicação fina
 | | |
 |---|---|
 | **1. Início** | **2. Mapa de coletas** |
-| ![Início](docs/3-prototipo-figma/1-inicio.png) | ![Mapa de coletas](docs/3-prototipo-figma/2-mapa-de-coletas.png) |
+| ![Início](3-prototipo-figma/1-inicio.png) | ![Mapa de coletas](3-prototipo-figma/2-mapa_de_coletas.png) |
 | **3. Taxonomia** | **4. Tempo geológico** |
-| ![Taxonomia](docs/3-prototipo-figma/3-taxonomia.png) | ![Tempo geológico](docs/3-prototipo-figma/4-tempo-geologico.png) |
+| ![Taxonomia](3-prototipo-figma/3-taxonomia.png) | ![Tempo geológico](3-prototipo-figma/4-tempo-geologico.png) |
 | **5. Conservação** | **6. Maiores coletas** |
-| ![Conservação](docs/3-prototipo-figma/5-conservacao.png) | ![Maiores coletas](docs/3-prototipo-figma/6-maiores-coletas.png) |
+| ![Conservação](3-prototipo-figma/5-conservacao.png) | ![Maiores coletas](3-prototipo-figma/6-maiores-coletas.png) |
 
 ## Tecnologias
 
@@ -78,13 +78,13 @@ Cada guia é uma rota do Flask que executa uma consulta SQL, recebe o resultado 
 
 ```
 site_bd/
-├──1-Dataset            Dataset recebido em xlsx e csv
-├──2-Arquivos_SQL       Scripts para criar e popular o BD localmente
-├──3-prototipo-figma    As 6 primeiras telas criadas np figma
-├── app.py              rotas e consultas SQL
-├── requirements.txt    dependências do projeto
-├── templates/          páginas HTML (base.html + uma por guia)
-└── static/             CSS e imagens
+├── 1-Dataset/            dataset recebido em xlsx e csv
+├── 2-Arquivos_SQL/       scripts para criar e popular o BD localmente
+├── 3-prototipo-figma/    as 6 telas criadas no Figma
+├── app.py                rotas e consultas SQL
+├── requirements.txt      dependências do projeto
+├── templates/            páginas HTML (base.html + uma por guia)
+└── static/               CSS e imagens
 ```
 
 ## Como executar
@@ -110,15 +110,9 @@ venv\Scripts\Activate.ps1
 ```
 pip install -r requirements.txt
 ```
-
-> Se o PowerShell bloquear a ativação, execute antes:
-> `Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned`
-
 ### 2. Carregar o banco de dados
 
-O banco precisa estar criado e populado no MySQL do seu computador. Os arquivos estão na pasta
-[3 - Modelo Físico - Popular Banco](https://drive.google.com/drive/folders/13itTroNOILlSj4iuI4i0GYzTJ4S8pC8H?usp=sharing).
-Conecte-se ao MySQL e execute os scripts **01** e **02**.
+O banco precisa estar criado e populado no MySQL do seu computador. Os scripts estão na pasta [2-Arquivos_SQL](2-Arquivos_SQL). Conecte-se ao MySQL e execute, nesta ordem, os scripts **01** e **02**.
 
 ### 3. Criar o arquivo de configuração
 
@@ -144,8 +138,23 @@ Abra o `app.py` e pressione **F5** (ou rode `python app.py`). O terminal mostrar
 | Luciana dos Santos Socal | [@lucianasocal](https://github.com/lucianasocal) |
 
 
-**Professora:** [NOME DA PROFESSORA]
+**Professora:** Vivian Santos Silva
 **Disciplina:** Banco de Dados 1 · UFRJ · SEMESTRE : 2026.2
 
-## Referencias
+## Referências e Créditos
+Documentação Oficial e Ferramentas
+• Flask: Documentação Oficial
+• Jinja: Template Designer Documentation
+• PyMySQL: Documentação PyMySQL
+• Bootstrap: Introduction · Bootstrap v5.1
+• HTML: HTML: Linguagem de Marcação de Hipertexto | MDN
+• Flask-Leaflet: flask-leaflet · PyPI
+• Folium: Documentação do Folium
+
+Tutoriais e Vídeos de Apoio
+• Artigo: Python Folium: Create Web Maps From Your Data – Real Python
+• Vídeo: O tutorial mais completo sobre como criar MAPAS no PYTHON utilizando a biblioteca FOLIUM!
+• Vídeo: Aprenda Flask em 10min (Criar Sites em Python)
+• Playlist: Folium - Mapa no Python
+•7ª edição (revisada / mais recente): HEUSER, Carlos Alberto. Projeto de banco de dados. 7. ed. [S. l.]: Clube de Autores, 2024.
 
