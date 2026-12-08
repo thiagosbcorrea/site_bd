@@ -1,6 +1,6 @@
 <div align="center">
 
-# Coleção de Macrofósseis · UFRJ
+# Banco de dados e Protótipo para a visualização de dados da Coleção de Macrofósseis · UFRJ
 
 **Protótipo web que transforma consultas SQL em visualizações de dados**
 
