@@ -70,7 +70,7 @@ As seguintes telas correspondem as últimas atualizações visuais e funcionais 
 | | |
 |---|---|
 | **1. Início** | **2. Mapa de coletas** |
-| ![Início](4-prototipo-screenshots/inicio.png) | ![Mapa de coletas](4-prototipo-screenshots/maiores_coletas.png) |
+| ![Início](4-prototipo-screenshots/inicio.png) | ![Mapa de coletas](4-prototipo-screenshots/mapa_coletas.png) |
 | **3. Taxonomia** | **4. Tempo geológico** |
 | ![Taxonomia](4-prototipo-screenshots/taxonomia.png) | ![Tempo geológico](4-prototipo-screenshots/tempo_geologico.png) |
 | **5. Conservação** | **6. Maiores coletas** |
