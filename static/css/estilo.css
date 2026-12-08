@@ -1,9 +1,41 @@
-
 /* barra navegacao */
 .barra-laranja { background: #f56f12; }
 .guia { color: #fff; padding: .8rem 1.2rem; text-decoration: none; }
 .guia:hover { background: rgba(255,255,255,.15); color: #fff; }
 .guia.ativa { background: #fbe9dc; color: #333; border-radius: .4rem; }
+
+
+/* variaveis e blocos compartilhados */
+
+:root {
+    --laranja: #f56f12;
+    --texto: #333;
+    --texto-suave: #666;
+    --borda: #e5e5e2;
+    --fundo-suave: #f6f6f4;
+    --sombra: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.card-painel {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    box-shadow: var(--sombra);
+}
+
+.card-painel h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.painel-nota {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1.1rem;
+}
 
 
 /* CONSERVACAO */
@@ -153,116 +185,151 @@
 
 
 /* TAXONOMIA */
+
 .pagina-taxonomia {
     display: grid;
-    grid-template-columns: 1fr 0.85fr 2.1fr;
-    gap: 25px;
-    min-height: 650px;
-    padding: 20px 0;
+    grid-template-columns: minmax(240px, 1fr) 2fr;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 15px 0;
 }
 
-/* painel esquerdo */
+/* introducao em faixa, no lugar da barra lateral */
 
-.explicacao-taxonomia {
-    background: white;
-    padding: 20px;
-    border-right: 2px solid #333;
+.intro-taxonomia {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    background: #fff1e6;
+    border: 1px solid #f6d8c0;
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
 }
 
-.explicacao-taxonomia h3 {
-    font-size: 20px;
-    margin-bottom: 25px;
+.intro-taxonomia > i {
+    font-size: 2.2rem;
+    color: var(--laranja);
 }
 
-.explicacao-taxonomia p {
-    color: #666;
-    line-height: 1.7;
+.intro-taxonomia h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.3rem;
 }
 
-/* painel central */
-
-.painel-categorias {
-    background: white;
-    border: 1px solid #ccc;
-}
-
-.painel-categorias h3 {
-    background: #494d53;
-    color: white;
-    font-size: 18px;
-    padding: 12px;
+.intro-taxonomia p {
     margin: 0;
+    color: var(--texto-suave);
+    line-height: 1.6;
+    max-width: 70ch;
 }
 
-.categoria {
-    padding: 10px 18px;
-    border-bottom: 1px solid #ddd;
-    background: #f4f4f4;
+/* painel estatico: categorias em escada */
+
+.escada-categorias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.categoria:nth-child(even) {
-    background: white;
+.escada-categorias li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    padding-left: calc(0.8rem + var(--nivel, 0) * 8px);
+    border-radius: 8px;
 }
 
-/* painel direito */
-
-.painel-identificacoes {
-    padding: 0 10px;
+.escada-categorias li:nth-child(odd) {
+    background: var(--fundo-suave);
 }
 
-.descricao-consulta {
-    background: white;
-    padding: 12px;
-    text-align: center;
-    margin-bottom: 20px;
+.escada-categorias em {
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    white-space: nowrap;
 }
+
+/* painel interativo: identificacao escolhida */
 
 .seletor-identificacao {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 1.2rem;
 }
 
-.seletor-identificacao label,
-.seletor-identificacao select {
-    background: white;
-    padding: 10px 20px;
-    border: 1px solid #ddd;
+.seletor-identificacao label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
 }
 
 .dados-identificacao {
-    background: white;
-    padding: 12px 18px;
-    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1.4rem;
+}
+
+.dado {
+    background: var(--fundo-suave);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    min-width: 0;
+}
+
+.dado span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    margin-bottom: 0.15rem;
+}
+
+.dado strong {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
 }
 
 .associacoes {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 0.6rem;
 }
 
 .associacao {
     display: grid;
-    grid-template-columns: 1fr 40px 1fr;
+    grid-template-columns: 1fr 32px 1.4fr;
     align-items: center;
-    gap: 10px;
+    gap: 0.5rem;
 }
 
 .taxon-categoria,
 .taxon-nome {
-    background: white;
-    padding: 12px;
-    text-align: center;
+    padding: 0.65rem 0.9rem;
+    border-radius: 10px;
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
+.taxon-categoria {
+    background: #fff1e6;
+    color: #7c481a;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.taxon-nome {
+    border: 1px solid var(--borda);
+    background: #fff;
+}
+
 .seta-associacao {
     text-align: center;
-    font-size: 25px;
+    font-size: 1.4rem;
+    color: var(--laranja);
 }
 
 /* adaptacao de telas menores */
@@ -271,14 +338,14 @@
     .pagina-taxonomia {
         grid-template-columns: 1fr;
     }
-
-    .explicacao-taxonomia {
-        border-right: none;
-        border-bottom: 2px solid #333;
-    }
 }
 
 @media (max-width: 500px) {
+    .intro-taxonomia {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .associacao {
         grid-template-columns: 1fr;
     }
@@ -286,44 +353,42 @@
     .seta-associacao {
         transform: rotate(90deg);
     }
-
-    .seletor-identificacao {
-        flex-wrap: wrap;
-    }
 }
-
-
 
 
 /* INICIO */
 
 .pagina-consulta1 {
     display: grid;
-    grid-template-columns: 190px 1fr;
-    gap: 25px;
+    grid-template-columns: 240px 1fr;
+    gap: 1.5rem;
     padding: 15px 0;
     align-items: start;
 }
 
-/* painel lateral */
+/* painel de filtros, acompanha a rolagem */
 
 .filtros-consulta1 {
-    background: white;
-    min-height: 500px;
-    padding: 20px;
-    border-right: 2px solid #333;
+    position: sticky;
+    top: 1rem;
 }
 
-.filtros-consulta1 h3 {
+.filtros-consulta1 .form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    margin-bottom: 0.25rem;
+}
+
+.filtros-consulta1 .form-select {
+    margin-bottom: 0.9rem;
+}
+
+.limpar-filtros {
+    display: block;
     text-align: center;
-    font-size: 18px;
-    margin-bottom: 35px;
-}
-
-.filtros-consulta1 p {
-    color: #666;
-    font-size: 14px;
-    line-height: 1.6;
+    font-size: 0.85rem;
+    color: #a65e19;
 }
 
 /* cabecalho dos resultados */
@@ -331,17 +396,28 @@
 .cabecalho-resultados {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 1.2rem;
 }
 
 .cabecalho-resultados h2 {
-    font-size: 22px;
+    font-size: 1.35rem;
 }
 
 .cabecalho-resultados p {
-    color: #666;
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+.sem-resultados {
+    grid-column: 1 / -1;
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--texto-suave);
 }
 
 /* grade dos cartoes */
@@ -349,38 +425,67 @@
 .grade-fosseis {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 1rem;
 }
 
 /* cartao individual */
 
 .card-fossil {
-    background: white;
-    border: 2px solid #d58a42;
-    border-radius: 10px;
-    padding: 15px;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-top: 4px solid #d58a42;
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--sombra);
     min-width: 0;
 }
 
-.card-fossil h3 {
-    font-size: 17px;
-    margin-bottom: 10px;
-    color: #333;
+.card-fossil-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.8rem;
+}
+
+.card-fossil-topo h3 {
+    font-size: 1rem;
+    margin: 0;
     overflow-wrap: anywhere;
 }
 
-.card-fossil p {
-    font-size: 13px;
-    color: #666;
-    margin-bottom: 8px;
-    line-height: 1.5;
+.selo {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #ececea;
+    color: #555;
+    white-space: nowrap;
 }
 
-.card-fossil strong {
-    color: #444;
+.selo-bom     { background: #dff3e6; color: #1d7a43; }
+.selo-regular { background: #fbf0cc; color: #8a6a00; }
+.selo-ruim    { background: #fbe1e1; color: #a12d2d; }
+
+.card-fossil-dados {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 0.8rem;
+    margin: 0;
+    font-size: 0.85rem;
 }
 
+.card-fossil-dados dt {
+    font-weight: 600;
+    color: #555;
+}
+
+.card-fossil-dados dd {
+    margin: 0;
+    color: var(--texto-suave);
+    overflow-wrap: anywhere;
+}
 
 @media (max-width: 1100px) {
     .grade-fosseis {
@@ -388,21 +493,22 @@
     }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 900px) {
     .pagina-consulta1 {
         grid-template-columns: 1fr;
     }
 
     .filtros-consulta1 {
-        min-height: auto;
-        border-right: none;
-        border-bottom: 2px solid #333;
+        position: static;
     }
+}
 
+@media (max-width: 700px) {
     .grade-fosseis {
         grid-template-columns: 1fr;
     }
 }
+
 
 /* MAPA */
 
@@ -488,6 +594,12 @@
     line-height: 1.6;
 }
 
+#lista-coletas-municipio {
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 0.25rem;
+}
+
 .mensagem-inicial {
     background: white;
     padding: 20px;
@@ -521,200 +633,196 @@
 /* Introducao */
 
 .tempo-introducao {
-    background: white;
-    padding: 1.5rem;
-    border-radius: 12px;
-    border: 1px solid #ddd;
+    background: #fff;
+    padding: 1.4rem 1.5rem;
+    border-radius: 14px;
+    border: 1px solid var(--borda);
+    box-shadow: var(--sombra);
 }
 
 .tempo-introducao h2 {
-    font-size: 1.4rem;
-    margin-bottom: 0.8rem;
-    color: #333;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--texto);
 }
 
 .tempo-introducao p {
-    margin-bottom: 0;
-    color: #666;
+    margin: 0;
+    color: var(--texto-suave);
+    line-height: 1.6;
+    max-width: 75ch;
 }
 
-/* Legenda superior */
+/* Resumo */
 
-.tempo-legenda {
+.tempo-resumo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.tempo-resumo-item {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+}
+
+.tempo-resumo-item span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin-bottom: 0.2rem;
+}
+
+.tempo-resumo-item strong {
+    font-size: 1.4rem;
+    color: var(--texto);
+}
+
+/* Tabela cronoestratigrafica */
+
+.tabela-crono-wrap {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+    overflow-x: auto;
+}
+
+.tabela-crono {
+    width: 100%;
+    min-width: 720px;
+    border-collapse: collapse;
+}
+
+.tabela-crono th {
+    background: var(--fundo-suave);
+    border-bottom: 1px solid var(--borda);
+    padding: 0.7rem 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    text-align: left;
+}
+
+.tabela-crono td {
+    border: 2px solid #fff;
+    padding: 0.5rem 0.8rem;
+    vertical-align: middle;
+}
+
+.c-eon,
+.c-era,
+.c-periodo {
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.c-eon     { width: 120px; }
+.c-era     { width: 110px; }
+.c-periodo { width: 150px; }
+
+.c-idade {
+    width: 110px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    white-space: nowrap;
+}
+
+/* periodos sem fosseis ficam mais discretos */
+
+.linha-vazia .c-periodo,
+.linha-vazia .c-idade {
+    opacity: 0.45;
+}
+
+.c-dados {
+    min-width: 260px;
+    background: #fff;
+}
+
+.dados-topo {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-weight: bold;
-    color: #555;
-    padding: 0 0.5rem;
+    align-items: baseline;
+    gap: 0.4rem;
 }
 
-/* Conjunto das faixas */
+.dados-topo strong {
+    font-size: 1.4rem;
+}
 
-.tempo-faixas {
+.dados-topo span {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.barra {
+    height: 8px;
+    background: #ececea;
+    border-radius: 99px;
+    overflow: hidden;
+    margin: 0.35rem 0 0.6rem;
+}
+
+.barra span {
+    display: block;
+    height: 100%;
+    background: var(--laranja);
+    border-radius: 99px;
+}
+
+.unidades {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.82rem;
+}
+
+.unidades li {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    padding: 0.35rem 0;
+    border-top: 1px dashed var(--borda);
 }
 
-/* Cada faixa */
-
-.tempo-faixa {
-    display: grid;
-    grid-template-columns: 1.2fr 2.5fr 1fr 1.5fr;
-    align-items: center;
-    gap: 1rem;
-
-    padding: 1.2rem;
-
-    background: white;
-    border: 1px solid #ddd;
-    border-left: 8px solid #f56f12;
-    border-radius: 10px;
-
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-}
-
-/* Idade geologica */
-
-.tempo-idade {
-    font-size: 0.95rem;
-    color: #555;
+.unidades .u-nome {
     font-weight: 600;
 }
 
-/* Unidade */
-
-.tempo-unidade h3 {
-    font-size: 1.1rem;
-    margin: 0;
-    color: #333;
+.unidades .u-num {
+    color: var(--texto-suave);
 }
 
-/* Total de fosseis */
-
-.tempo-fosseis {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.tempo-numero {
-    font-size: 2rem;
-    font-weight: bold;
-    color: #333;
-}
-
-.tempo-label {
+.sem-fosseis {
+    color: #999;
     font-size: 0.85rem;
-    color: #666;
 }
 
-/* Detalhes: coletas e pecas */
+/* Registros que nao encaixam na escala */
 
-.tempo-detalhes {
-    display: flex;
-    justify-content: space-around;
-    gap: 1rem;
-}
-
-.tempo-detalhes div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.tempo-detalhes strong {
-    font-size: 1.1rem;
-    color: #333;
-}
-
-/* Mensagem de consulta vazia */
-
-.tempo-vazio {
-    text-align: center;
-    padding: 2rem;
-    background: white;
-    border-radius: 10px;
-    color: #666;
-}
-
-/* Responsividade */
-
-@media (max-width: 768px) {
-
-    .tempo-faixa {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .tempo-unidade {
-        grid-column: 1 / -1;
-    }
-
-    .tempo-fosseis {
-        align-items: flex-start;
-    }
-
-    .tempo-detalhes {
-        justify-content: flex-start;
-    }
-
-    .tempo-legenda {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-    }
-}
-
-@media (max-width: 480px) {
-
-    .tempo-faixa {
-        grid-template-columns: 1fr;
-    }
-
-    .tempo-unidade {
-        grid-column: auto;
-    }
-
-    .tempo-fosseis {
-        align-items: flex-start;
-    }
-
-    .tempo-detalhes {
-        justify-content: space-between;
-    }
-}
-
-
-/* Cores alternadas das faixas */
-
-.tempo-faixa:nth-child(6n + 1) {
-    border-left-color: #9fcf75;
-    background: #f5faef;
-}
-
-.tempo-faixa:nth-child(6n + 2) {
-    border-left-color: #65c4b0;
-    background: #eff9f6;
-}
-
-.tempo-faixa:nth-child(6n + 3) {
-    border-left-color: #71b8df;
-    background: #f0f7fc;
-}
-
-.tempo-faixa:nth-child(6n + 4) {
-    border-left-color: #c1a0d4;
-    background: #f8f3fb;
-}
-
-.tempo-faixa:nth-child(6n + 5) {
-    border-left-color: #e88d78;
-    background: #fff5f1;
-}
-
-.tempo-faixa:nth-child(6n + 6) {
-    border-left-color: #e7c56e;
+.tempo-sem-periodo {
     background: #fffaf0;
+    border: 1px solid #f0dfae;
+    border-radius: 14px;
+    padding: 1.1rem 1.4rem;
+}
+
+.tempo-sem-periodo h3 {
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.tempo-sem-periodo p {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.tempo-sem-periodo ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.9rem;
 }

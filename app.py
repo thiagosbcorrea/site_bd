@@ -7,6 +7,7 @@ from flask import Flask, render_template, request
 from branca.element import Element
 from branca.element import MacroElement
 from jinja2 import Template
+from escala_geologica import montar_escala, normalizar
 
 app = Flask(__name__)
 
@@ -24,50 +25,106 @@ def get_connection():
         cursorclass=pymysql.cursors.DictCursor,
     )
 
+# Filtros da página inicial: nome no formulário -> (rótulo, coluna do banco).
+# As colunas vêm deste dicionário (nunca do usuário); os valores vão como parâmetros.
+FILTROS_INICIO = {
+    "estado": ("Estado de conservação", "f.estado_conservacao"),
+    "identificacao": ("Situação da identificação", "i.situacao_identificacao"),
+    "municipio": ("Município", "l.municipio"),
+    "unidade": ("Unidade geológica", "cg.unidade"),
+    "idade": ("Idade geológica", "cg.idade_geologica"),
+}
+
+FROM_INICIO = """
+    FROM fossil AS f
+    INNER JOIN identificacao_taxonomica AS i
+        ON i.id_identificacao = f.fk_Identificacao_Taxonomica_id_identificacao
+    INNER JOIN coleta AS c
+        ON c.id_coleta = f.fk_Coleta_id_coleta
+    INNER JOIN localizacao AS l
+        ON l.id_localizacao = c.fk_Localizacao_id_localizacao
+    INNER JOIN contexto_geologico AS cg
+        ON cg.id_contexto = c.fk_Contexto_Geologico_id_contexto
+"""
+
+
 @app.route("/")
 def inicio():
 
-	sql = """
-		SELECT
-		    f.n_tombamento,
-		    f.estado_conservacao,
-		    i.situacao_identificacao,
-		    i.determinador,
-		    i.ano_determinacao,
-		    c.data_coleta,
-		    l.municipio,
-		    l.localidade,
-		    cg.unidade,
-		    cg.idade_geologica,
-		    COUNT(*) OVER() AS total_resultados
-		FROM fossil AS f
-		INNER JOIN identificacao_taxonomica AS i
-		    ON i.id_identificacao = f.fk_Identificacao_Taxonomica_id_identificacao
-		INNER JOIN coleta AS c
-		    ON c.id_coleta = f.fk_Coleta_id_coleta
-		INNER JOIN localizacao AS l
-		    ON l.id_localizacao = c.fk_Localizacao_id_localizacao
-		INNER JOIN contexto_geologico AS cg
-		    ON cg.id_contexto = c.fk_Contexto_Geologico_id_contexto
-		ORDER BY f.n_tombamento
-	"""
-	conn = get_connection()
+    selecionados = {nome: request.args.get(nome, "") for nome in FILTROS_INICIO}
 
-	with conn.cursor() as cursor:
-		cursor.execute(sql)
-		fosseis = cursor.fetchall()
-	
-	conn.close()
+    # monta o WHERE só com os filtros que o usuário escolheu
+    condicoes = []
+    parametros = []
 
-	#pega primeiro valor da primeira linha retornada em fosseis
-	total_resultados = (
-		fosseis[0]["total_resultados"] if fosseis else 0)
+    for nome, (_, coluna) in FILTROS_INICIO.items():
+        valor = selecionados[nome]
 
-	return render_template(
-		"inicio.html", fosseis=fosseis, total_resultados=total_resultados
-	)
+        if valor == "__nulo__":
+            condicoes.append(f"{coluna} IS NULL")
+        elif valor:
+            condicoes.append(f"{coluna} = %s")
+            parametros.append(valor)
 
+    where = "WHERE " + " AND ".join(condicoes) if condicoes else ""
 
+    sql = f"""
+        SELECT
+            f.n_tombamento,
+            f.estado_conservacao,
+            i.situacao_identificacao,
+            i.determinador,
+            i.ano_determinacao,
+            c.data_coleta,
+            l.municipio,
+            l.localidade,
+            cg.unidade,
+            cg.idade_geologica,
+            COUNT(*) OVER() AS total_resultados
+        {FROM_INICIO}
+        {where}
+        ORDER BY f.n_tombamento
+    """
+
+    conn = get_connection()
+
+    with conn.cursor() as cursor:
+        cursor.execute(sql, parametros)
+        fosseis = cursor.fetchall()
+
+        # opções de cada filtro: valores distintos que existem no banco
+        filtros = []
+
+        for nome, (rotulo, coluna) in FILTROS_INICIO.items():
+            cursor.execute(
+                f"SELECT DISTINCT {coluna} AS valor {FROM_INICIO} ORDER BY valor"
+            )
+            valores = [linha["valor"] for linha in cursor.fetchall()]
+
+            opcoes = [(v, v) for v in valores if v is not None]
+
+            if None in valores:
+                opcoes.append(("__nulo__", "Não informado"))
+
+            filtros.append({
+                "nome": nome,
+                "rotulo": rotulo,
+                "opcoes": opcoes,
+                "selecionado": selecionados[nome],
+            })
+
+    conn.close()
+
+    # pega primeiro valor da primeira linha retornada em fosseis
+    total_resultados = fosseis[0]["total_resultados"] if fosseis else 0
+
+    return render_template(
+        "inicio.html",
+        fosseis=fosseis,
+        total_resultados=total_resultados,
+        filtros=filtros,
+        filtros_ativos=any(selecionados.values()),
+    )
 
 
 @app.route("/mapa")
@@ -243,78 +300,108 @@ def mapa():
 
 
 
+# Ordem das categorias taxonômicas, da mais ampla à mais específica
+ORDEM_CATEGORIAS = [
+    "reino", "filo", "subfilo", "superclasse", "classe", "subclasse",
+    "infraclasse", "superordem", "ordem", "subordem", "infraordem",
+    "superfamilia", "familia", "subfamilia", "tribo", "genero",
+    "subgenero", "especie", "subespecie",
+]
+
+
+def posicao_categoria(categoria):
+    nome = normalizar(categoria)
+
+    if nome in ORDEM_CATEGORIAS:
+        return (ORDEM_CATEGORIAS.index(nome), nome)
+
+    return (len(ORDEM_CATEGORIAS), nome)
+
+
 @app.route("/taxonomia")
 def taxonomia():
-	sql = """
-		SELECT
-	    	i.id_identificacao,
-	    	i.determinador,
-	    	i.ano_determinacao,
-	    	i.situacao_identificacao,
-	    	COUNT(DISTINCT f.n_tombamento) AS total_fosseis,
-	    	t.nome_taxon,
-	    	t.categoria,
-	    	COUNT(*) OVER() AS total_resultados
-		FROM identificacao_taxonomica AS i
-		LEFT JOIN fossil AS f
-    		ON f.fk_Identificacao_Taxonomica_id_identificacao = i.id_identificacao
-		LEFT JOIN ecomposta AS ec
-    		ON ec.fk_Identificacao_Taxonomica_id_identificacao = i.id_identificacao
-		LEFT JOIN taxon AS t
-    		ON t.id_taxon = ec.fk_Taxon_id_taxon
-		GROUP BY
-    		i.id_identificacao,
-		    i.determinador,
-		    i.ano_determinacao,
-		    i.situacao_identificacao,
-		    t.id_taxon,
-		    t.nome_taxon,
-		    t.categoria
-		ORDER BY
-		    (t.id_taxon IS NULL) DESC,
-		    i.id_identificacao,
-		    t.categoria,
-		    t.nome_taxon
-	"""
+    sql = """
+        SELECT
+            i.id_identificacao,
+            i.determinador,
+            i.ano_determinacao,
+            i.situacao_identificacao,
+            COUNT(DISTINCT f.n_tombamento) AS total_fosseis,
+            t.nome_taxon,
+            t.categoria,
+            COUNT(*) OVER() AS total_resultados
+        FROM identificacao_taxonomica AS i
+        LEFT JOIN fossil AS f
+            ON f.fk_Identificacao_Taxonomica_id_identificacao = i.id_identificacao
+        LEFT JOIN ecomposta AS ec
+            ON ec.fk_Identificacao_Taxonomica_id_identificacao = i.id_identificacao
+        LEFT JOIN taxon AS t
+            ON t.id_taxon = ec.fk_Taxon_id_taxon
+        GROUP BY
+            i.id_identificacao,
+            i.determinador,
+            i.ano_determinacao,
+            i.situacao_identificacao,
+            t.id_taxon,
+            t.nome_taxon,
+            t.categoria
+        ORDER BY
+            (t.id_taxon IS NULL) DESC,
+            i.id_identificacao,
+            t.categoria,
+            t.nome_taxon
+    """
 
-	conn = get_connection()
+    conn = get_connection()
 
-	with conn.cursor() as cursor:
-		cursor.execute(sql)
-		resultados = cursor.fetchall()
+    with conn.cursor() as cursor:
+        cursor.execute(sql)
+        resultados = cursor.fetchall()
 
-	conn.close()
+        # painel estático: todas as categorias da coleção, iguais para qualquer ID
+        cursor.execute("""
+            SELECT categoria, COUNT(*) AS total_taxons
+            FROM taxon
+            WHERE categoria IS NOT NULL
+            GROUP BY categoria
+        """)
+        categorias = sorted(
+            cursor.fetchall(),
+            key=lambda c: posicao_categoria(c["categoria"]),
+        )
 
-	#lista de ids sem repeticao
-	ids = sorted(set(linha["id_identificacao"] for linha in resultados))
+    conn.close()
 
-	#pega id selecionado no forms e passa pra int
-	id_selecionado = request.args.get("id", type=int)
+    # uma linha por identificação, para montar o seletor
+    identificacoes = {}
 
-	if id_selecionado not in ids:
-		id_selecionado = ids[0] if ids else None
+    for linha in resultados:
+        identificacoes.setdefault(linha["id_identificacao"], linha)
 
-	#mostra so a id escolhida
-	linhas = [
-		linha for linha in resultados
-		if linha["id_identificacao"] == id_selecionado
-	]
+    ids = sorted(identificacoes)
 
-	#pega as categorias sem repeticao
-	categorias = list(dict.fromkeys(
-		linha["categoria"]
-		for linha in linhas 
-		if linha["categoria"] is not None
-	))
+    # pega id selecionado no form e passa pra int
+    id_selecionado = request.args.get("id", type=int)
 
-	return render_template("taxonomia.html", ids=ids, 
-		id_selecionado=id_selecionado, linhas=linhas, categorias=categorias
-		)
+    if id_selecionado not in ids:
+        id_selecionado = ids[0] if ids else None
+
+    # mostra só a id escolhida, com as categorias na ordem taxonômica
+    linhas = sorted(
+        (l for l in resultados if l["id_identificacao"] == id_selecionado),
+        key=lambda l: posicao_categoria(l["categoria"]),
+    )
+
+    return render_template(
+        "taxonomia.html",
+        ids=ids,
+        identificacoes=identificacoes,
+        id_selecionado=id_selecionado,
+        linhas=linhas,
+        categorias=categorias,
+    )
 
 
-
-        
-    
 @app.route("/tempo")
 def tempo():
     with get_connection() as conn:
@@ -341,7 +428,15 @@ def tempo():
             cursor.execute(sql)
             resultados = cursor.fetchall()
 
-    return render_template("tempo.html", resultados=resultados)
+    # encaixa cada unidade no período da escala cronoestratigráfica
+    escala, sem_periodo, resumo = montar_escala(resultados)
+
+    return render_template(
+        "tempo.html",
+        escala=escala,
+        sem_periodo=sem_periodo,
+        resumo=resumo,
+    )
 
 
 @app.route("/conservacao")
@@ -401,5 +496,3 @@ def maiores():
 
 if __name__ == "__main__":
     app.run(debug=True)
-
-

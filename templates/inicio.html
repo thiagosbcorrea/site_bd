@@ -8,13 +8,37 @@
 <div class="pagina-consulta1">
 
     <!-- painel lateral de filtros -->
-    <aside class="filtros-consulta1">
+    <aside class="filtros-consulta1 card-painel">
         <h3>Filtros</h3>
+        <p class="painel-nota">Escolha uma ou mais características para refinar os registros.</p>
 
-        <p>
-            Em breve, você poderá utilizar filtros para
-            explorar os registros da coleção.
-        </p>
+        <form method="GET" action="{{ url_for('inicio') }}">
+
+            {% for filtro in filtros %}
+                <label class="form-label" for="filtro-{{ filtro.nome }}">{{ filtro.rotulo }}</label>
+
+                <select class="form-select form-select-sm"
+                        name="{{ filtro.nome }}"
+                        id="filtro-{{ filtro.nome }}"
+                        onchange="this.form.submit()">
+                    <option value="">Todos</option>
+                    {% for valor, rotulo in filtro.opcoes %}
+                        <option value="{{ valor }}"
+                            {% if filtro.selecionado == valor|string %}selected{% endif %}>
+                            {{ rotulo }}
+                        </option>
+                    {% endfor %}
+                </select>
+            {% endfor %}
+
+            <noscript>
+                <button type="submit" class="btn btn-sm btn-dark w-100">Aplicar filtros</button>
+            </noscript>
+
+            {% if filtros_ativos %}
+                <a class="limpar-filtros" href="{{ url_for('inicio') }}">Limpar filtros</a>
+            {% endif %}
+        </form>
     </aside>
 
     <!-- area dos cartoes -->
@@ -24,7 +48,8 @@
             <h2>Fósseis da coleção</h2>
 
             <p>
-                Total de registros: {{ total_resultados }}
+                {{ total_resultados }}
+                {{ "registro" if total_resultados == 1 else "registros" }}
             </p>
         </div>
 
@@ -34,53 +59,47 @@
 
                 <article class="card-fossil">
 
-                    <h3>
-                        ID: {{ fossil.n_tombamento }}
-                    </h3>
+                    <header class="card-fossil-topo">
+                        <h3>ID {{ fossil.n_tombamento }}</h3>
 
-                    <p>
-                        <strong>Estado:</strong>
-                        {{ fossil.estado_conservacao or "Não informado" }}
+                        <span class="selo selo-{{ fossil.estado_conservacao|lower if fossil.estado_conservacao else 'nulo' }}">
+                            {{ fossil.estado_conservacao or "Estado não informado" }}
+                        </span>
+                    </header>
 
-                        <strong>Identificação:</strong>
-                        {{ fossil.situacao_identificacao or "Não informada" }}
-                    </p>
+                    <dl class="card-fossil-dados">
+                        <dt>Identificação</dt>
+                        <dd>{{ fossil.situacao_identificacao or "Não informada" }}</dd>
 
-                    <p>
-                        <strong>Determinador:</strong>
-                        {{ fossil.determinador or "Não informado" }}
-                    </p>
+                        <dt>Determinador</dt>
+                        <dd>{{ fossil.determinador or "Não informado" }}</dd>
 
-                    <p>
-                        <strong>Município:</strong>
-                        {{ fossil.municipio or "Não informado" }}
-                    </p>
+                        <dt>Município</dt>
+                        <dd>{{ fossil.municipio or "Não informado" }}</dd>
 
-                    <p>
-                        <strong>Localidade:</strong>
-                        {{ fossil.localidade or "Não informada" }}
-                    </p>
+                        <dt>Localidade</dt>
+                        <dd>{{ fossil.localidade or "Não informada" }}</dd>
 
-                    <p>
-                        <strong>Data:</strong>
-                        {{ fossil.data_coleta or "Não informada" }}
-                    </p>
+                        <dt>Data</dt>
+                        <dd>{{ fossil.data_coleta or "Não informada" }}</dd>
 
-                    <p>
-                        <strong>Unidade:</strong>
-                        {{ fossil.unidade or "Não informada" }}
-                    </p>
+                        <dt>Unidade</dt>
+                        <dd>{{ fossil.unidade or "Não informada" }}</dd>
 
-                    <p>
-                        <strong>Idade:</strong>
-                        {{ fossil.idade_geologica or "Não informada" }}
-                    </p>
+                        <dt>Idade</dt>
+                        <dd>{{ fossil.idade_geologica or "Não informada" }}</dd>
+                    </dl>
 
                 </article>
 
             {% else %}
 
-                <p>Nenhum fóssil encontrado.</p>
+                <p class="sem-resultados">
+                    Nenhum fóssil encontrado com esses filtros.
+                    {% if filtros_ativos %}
+                        <a href="{{ url_for('inicio') }}">Limpar filtros</a>
+                    {% endif %}
+                </p>
 
             {% endfor %}
 

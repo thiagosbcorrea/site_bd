@@ -8,64 +8,125 @@
 <div class="tempo-container">
 
     <div class="tempo-introducao">
-        <h2>Quantidade de fósseis por unidade geológica</h2>
+        <h2>Quantidade de fósseis por período geológico</h2>
         <p>
-            Explore os contextos geológicos presentes na coleção,
-            observando a quantidade de fósseis, coletas e peças
-            associadas a cada unidade.
+            Esta é a escala do tempo geológico, do mais recente (no topo)
+            ao mais antigo. Os períodos em destaque têm fósseis na coleção,
+            e as idades estão em milhões de anos (Ma).
         </p>
     </div>
 
-    <div class="tempo-legenda">
-        <span>Unidades geológicas</span>
-        <span>Resultados da consulta</span>
-    </div>
-
-    <div class="tempo-faixas">
-
-        {% for resultado in resultados %}
-
-        <div class="tempo-faixa">
-
-            <div class="tempo-idade">
-                {{ resultado.idade_geologica }}
-            </div>
-
-            <div class="tempo-unidade">
-                <h3>{{ resultado.unidade }}</h3>
-            </div>
-
-            <div class="tempo-fosseis">
-                <span class="tempo-numero">
-                    {{ resultado.total_fosseis }}
-                </span>
-                <span class="tempo-label">Fósseis</span>
-            </div>
-
-            <div class="tempo-detalhes">
-
-                <div>
-                    <span class="tempo-label">Coletas</span>
-                    <strong>{{ resultado.total_coletas }}</strong>
-                </div>
-
-                <div>
-                    <span class="tempo-label">Peças</span>
-                    <strong>{{ resultado.total_pecas }}</strong>
-                </div>
-
-            </div>
-
+    <div class="tempo-resumo">
+        <div class="tempo-resumo-item">
+            <span>Fósseis com contexto geológico</span>
+            <strong>{{ resumo.total }}</strong>
         </div>
 
-        {% endfor %}
+        <div class="tempo-resumo-item">
+            <span>Períodos representados</span>
+            <strong>{{ resumo.periodos }}</strong>
+        </div>
 
+        <div class="tempo-resumo-item">
+            <span>Período com mais fósseis</span>
+            <strong>{{ resumo.maior or "Nenhum" }}</strong>
+        </div>
     </div>
 
-    {% if not resultados %}
-        <p class="tempo-vazio">
-            Nenhum resultado encontrado para esta consulta.
-        </p>
+    <div class="tabela-crono-wrap">
+        <table class="tabela-crono">
+            <thead>
+                <tr>
+                    <th>Eon</th>
+                    <th>Era</th>
+                    <th>Período</th>
+                    <th>Idade (Ma)</th>
+                    <th>Fósseis na coleção</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for l in escala %}
+                <tr class="{{ 'linha-com-fosseis' if l.total else 'linha-vazia' }}"
+                    style="height: {{ l.altura }}px">
+
+                    {% if l.eon_span %}
+                        <td class="c-eon" rowspan="{{ l.eon_span }}"
+                            style="background: {{ l.cor_eon }}; color: {{ l.texto_eon }}">
+                            {{ l.eon }}
+                        </td>
+                    {% endif %}
+
+                    {% if l.era %}
+                        {% if l.era_span %}
+                            <td class="c-era" rowspan="{{ l.era_span }}"
+                                style="background: {{ l.cor_era }}; color: {{ l.texto_era }}">
+                                {{ l.era }}
+                            </td>
+                        {% endif %}
+
+                        <td class="c-periodo"
+                            style="background: {{ l.cor }}; color: {{ l.texto }}">
+                            {{ l.periodo }}
+                        </td>
+                    {% else %}
+                        <td class="c-periodo" colspan="2"
+                            style="background: {{ l.cor }}; color: {{ l.texto }}">
+                            {{ l.periodo }}
+                        </td>
+                    {% endif %}
+
+                    <td class="c-idade">{{ l.idade_ma }}</td>
+
+                    <td class="c-dados">
+                        {% if l.total %}
+                            <div class="dados-topo">
+                                <strong>{{ l.total }}</strong>
+                                <span>{{ "fóssil" if l.total == 1 else "fósseis" }}</span>
+                            </div>
+
+                            <div class="barra"><span style="width: {{ l.largura }}%"></span></div>
+
+                            <ul class="unidades">
+                                {% for i in l.itens %}
+                                    <li>
+                                        <span class="u-nome">{{ i.idade_geologica or "Idade não informada" }}</span>
+                                        <span class="u-num">
+                                            {{ i.unidade or "Unidade não informada" }}:
+                                            {{ i.total_fosseis }} fósseis,
+                                            {{ i.total_coletas }} coletas,
+                                            {{ i.total_pecas }} peças
+                                        </span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
+                            <span class="sem-fosseis">Sem fósseis na coleção</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if sem_periodo %}
+        <div class="tempo-sem-periodo">
+            <h3>Registros sem período identificado</h3>
+            <p>
+                A idade geológica destes registros não corresponde a nenhum
+                período da escala, então eles não aparecem na tabela acima.
+            </p>
+            <ul>
+                {% for i in sem_periodo %}
+                    <li>
+                        {{ i.idade_geologica or "Idade não informada" }}
+                        ({{ i.unidade or "unidade não informada" }}):
+                        {{ i.total_fosseis }} fósseis
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
     {% endif %}
 
 </div>

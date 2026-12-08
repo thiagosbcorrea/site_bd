@@ -9,80 +9,87 @@
 
 <div class="pagina-taxonomia">
 
-    <!-- Painel esquerdo -->
-    <aside class="explicacao-taxonomia">
-        <h3>Você sabe o que é Taxonomia?</h3>
-
-        <p>
-            A taxonomia é a área da ciência responsável
-            por identificar, nomear e classificar os seres vivos.
-        </p>
-    </aside>
-
-    <!-- Painel central -->
-    <section class="painel-categorias">
-        <h3>Categorias taxonômicas</h3>
-
-        {% for categoria in categorias %}
-            <div class="categoria">
-                {{ categoria }}
-            </div>
-        {% else %}
-            <p>Não há categorias associadas a esta identificação.</p>
-        {% endfor %}
+    <!-- Introducao -->
+    <section class="intro-taxonomia">
+        <i class="bi bi-diagram-3"></i>
+        <div>
+            <h2>Você sabe o que é Taxonomia?</h2>
+            <p>
+                A taxonomia é a área da ciência responsável
+                por identificar, nomear e classificar os seres vivos.
+                Cada fóssil recebe uma identificação formada por táxons,
+                organizados em categorias, da mais ampla à mais específica.
+            </p>
+        </div>
     </section>
 
-    <!-- Painel direito -->
-    <section class="painel-identificacoes">
+    <!-- Painel estatico: as categorias da colecao -->
+    <section class="card-painel painel-categorias">
+        <h3>Categorias taxonômicas</h3>
+        <p class="painel-nota">As categorias usadas na coleção, da mais ampla à mais específica.</p>
 
-        <div class="descricao-consulta">
+        <ol class="escada-categorias">
+            {% for c in categorias %}
+                <li style="--nivel: {{ loop.index0 }}">
+                    <span>{{ c.categoria }}</span>
+                    <em>{{ c.total_taxons }} {{ "táxon" if c.total_taxons == 1 else "táxons" }}</em>
+                </li>
+            {% else %}
+                <li>Nenhuma categoria cadastrada.</li>
+            {% endfor %}
+        </ol>
+    </section>
+
+    <!-- Painel interativo: escolha de uma identificacao -->
+    <section class="card-painel painel-identificacoes">
+        <h3>Explore uma identificação</h3>
+        <p class="painel-nota">
             Explore as identificações de peixes já realizadas
             por profissionais da coleção.
-        </div>
+        </p>
 
         <form method="GET" action="{{ url_for('taxonomia') }}"
               class="seletor-identificacao">
 
-            <label for="id">Selecione um ID</label>
+            <label for="id">Selecione uma identificação</label>
 
-            <select name="id" id="id" onchange="this.form.submit()">
+            <select name="id" id="id" class="form-select" onchange="this.form.submit()">
                 {% for identificacao in ids %}
                     <option value="{{ identificacao }}"
-                        {% if identificacao == id_selecionado %}
-                            selected
-                        {% endif %}>
-                        {{ identificacao }}
+                        {% if identificacao == id_selecionado %}selected{% endif %}>
+                        Identificação {{ identificacao }}
+                        ({{ identificacoes[identificacao].determinador or "sem determinador" }})
                     </option>
                 {% endfor %}
             </select>
 
             <noscript>
-                <button type="submit">Consultar</button>
+                <button type="submit" class="btn btn-sm btn-dark mt-2">Consultar</button>
             </noscript>
         </form>
 
         {% if linhas %}
 
             <div class="dados-identificacao">
-                <p>
-                    <strong>Determinador:</strong>
-                    {{ linhas[0].determinador or "Não informado" }}
-                </p>
+                <div class="dado">
+                    <span>Determinador</span>
+                    <strong>{{ linhas[0].determinador or "Não informado" }}</strong>
+                </div>
 
-                <p>
-                    <strong>Ano:</strong>
-                    {{ linhas[0].ano_determinacao or "Não informado" }}
-                </p>
+                <div class="dado">
+                    <span>Ano</span>
+                    <strong>{{ linhas[0].ano_determinacao or "Não informado" }}</strong>
+                </div>
 
-                <p>
-                    <strong>Situação:</strong>
-                    {{ linhas[0].situacao_identificacao or "Não informada" }}
-                </p>
+                <div class="dado">
+                    <span>Situação</span>
+                    <strong>{{ linhas[0].situacao_identificacao or "Não informada" }}</strong>
+                </div>
 
-                <p>
-                    <strong>Total de fósseis:</strong>
-                    {{ linhas[0].total_fosseis }}
-                </p>
+                <div class="dado">
+                    <span>Total de fósseis</span>
+                    <strong>{{ linhas[0].total_fosseis }}</strong>
+                </div>
             </div>
 
             <div class="associacoes">
@@ -101,18 +108,16 @@
                             </div>
                         </div>
                     {% endif %}
-                {% else %}
-                    <p>Identificação não encontrada.</p>
                 {% endfor %}
 
                 {% if not linhas[0].nome_taxon %}
-                    <p>Esta identificação ainda não possui táxons associados.</p>
+                    <p class="painel-nota">Esta identificação ainda não possui táxons associados.</p>
                 {% endif %}
 
             </div>
 
         {% else %}
-            <p>Não foram encontradas identificações taxonômicas.</p>
+            <p class="painel-nota">Não foram encontradas identificações taxonômicas.</p>
         {% endif %}
 
     </section>
