@@ -51,7 +51,7 @@ Cada guia da aplicação apresenta uma consulta ou parte de uma consulta, de for
 
 ## Protótipo de design (Figma)
 
-Antes da implementação, as telas foram criadas no Figma, cada visualização foi pensada individualmente e são baseadas nas conslutas realizadas no BD, como requisito do trabalho. A aplicação final segue esse protótipo.
+Antes da implementação, as telas foram criadas no Figma, cada visualização foi pensada individualmente e são baseadas nas conslutas realizadas no BD, como requisito do trabalho. A protótipo funcional final segue essas telas estáticas.
 
 | | |
 |---|---|
@@ -61,6 +61,20 @@ Antes da implementação, as telas foram criadas no Figma, cada visualização f
 | ![Taxonomia](3-prototipo-figma/3-taxonomia.png) | ![Tempo geológico](3-prototipo-figma/4-tempo-geologico.png) |
 | **5. Conservação** | **6. Maiores coletas** |
 | ![Conservação](3-prototipo-figma/5-conservacao.png) | ![Maiores coletas](3-prototipo-figma/6-maiores-coletas.png) |
+
+
+## Protótipo final (Funcional localmente)
+
+As seguintes telas correspondem as últimas atualizações visuais e funcionais do protótipo
+
+| | |
+|---|---|
+| **1. Início** | **2. Mapa de coletas** |
+| ![Início](4-prototipo-screenshots\inicio.png) | ![Mapa de coletas](4-prototipo-screenshots\maiores_coletas.png) |
+| **3. Taxonomia** | **4. Tempo geológico** |
+| ![Taxonomia](4-prototipo-screenshots\taxonomia.png) | ![Tempo geológico](4-prototipo-screenshots\tempo_geologico.png) |
+| **5. Conservação** | **6. Maiores coletas** |
+| ![Conservação](4-prototipo-screenshots\conservacao.png) | ![Maiores coletas](4-prototipo-screenshots\maiores_coletas.png) |
 
 ## Tecnologias
 
