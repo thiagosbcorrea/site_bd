@@ -33,7 +33,8 @@ Os dados foram obtidos através do contato direto com a Coleção de Macrofósse
 
 [Ver o dataset (CSV)](1-Dataset/Dataset_sujo.csv)
 
-Com esses dados e algumas trocas com a equipe da coleção foi possível realizar a modelagem e os requisitos para o BD.
+Com esses dados e algumas trocas com a equipe da coleção foi possível realizar a modelagem e os requisitos para o BD. 
+Todos os dados são públicos e já foram compartilhados em outros veículos da coleção.
 
 ## O que o protótipo mostra
 
